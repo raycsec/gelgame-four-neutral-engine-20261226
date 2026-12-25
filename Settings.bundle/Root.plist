@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PreferenceSpecifiers</key>
+	<array>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>画面</string>
+			<key>FooterText</key>
+			<string>画面尺寸只影响游戏场景。台词和按钮按屏幕清晰度绘制，导出始终使用原图尺寸。设备不支持 MetalFX 或无需放大时使用普通 Metal。</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>渲染分辨率</string>
+			<key>Key</key>
+			<string>RendererResolution</string>
+			<key>Values</key>
+			<array>
+				<string>screen</string>
+				<string>source</string>
+				<string>p720</string>
+				<string>p1080</string>
+				<string>p1440</string>
+			</array>
+			<key>Titles</key>
+			<array>
+				<string>匹配屏幕</string>
+				<string>原作分辨率</string>
+				<string>最高 720p</string>
+				<string>最高 1080p</string>
+				<string>最高 1440p</string>
+			</array>
+			<key>DefaultValue</key>
+			<string>screen</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>MetalFX 空间超分辨率</string>
+			<key>Key</key>
+			<string>RendererMetalFX</string>
+			<key>DefaultValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>MetalFX 色彩处理</string>
+			<key>Key</key>
+			<string>RendererColorMode</string>
+			<key>Values</key>
+			<array>
+				<string>perceptual</string>
+				<string>linear</string>
+				<string>hdr</string>
+			</array>
+			<key>Titles</key>
+			<array>
+				<string>感知色彩（Perceptual）</string>
+				<string>线性色彩（Linear）</string>
+				<string>高动态范围（HDR）</string>
+			</array>
+			<key>DefaultValue</key>
+			<string>perceptual</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>显示</string>
+			<key>FooterText</key>
+			<string>在支持扩展动态范围的屏幕上增强高光。实际亮度取决于屏幕余量。此选项独立于 MetalFX，不会将 SDR 原画变为原生 HDR。</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>HDR 显示</string>
+			<key>Key</key>
+			<string>RendererHDRDisplay</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>性能与电量</string>
+			<key>FooterText</key>
+			<string>以设备和系统允许的刷新率为准，无法精确匹配 90 帧时由系统调整。自适应模式会在静止时暂停绘制。低电量或发热时自动减少绘制和预读。</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>帧率</string>
+			<key>Key</key>
+			<string>RendererCadence</string>
+			<key>Values</key>
+			<array>
+				<string>high</string>
+				<string>hz90</string>
+				<string>adaptive</string>
+				<string>standard</string>
+				<string>demand</string>
+			</array>
+			<key>Titles</key>
+			<array>
+				<string>高帧率 · 最高 120 帧</string>
+				<string>均衡 · 目标 90 帧</string>
+				<string>自适应 · 最高 120 帧</string>
+				<string>标准 · 最高 60 帧</string>
+				<string>省电 · 按需绘制</string>
+			</array>
+			<key>DefaultValue</key>
+			<string>high</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>预读下一场景</string>
+			<key>Key</key>
+			<string>RendererPreload</string>
+			<key>DefaultValue</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>绘制兼容性</string>
+			<key>FooterText</key>
+			<string>导出始终保留原始分辨率。重新读取图层或先合成原图可能增加耗时和内存用量。自动缩放沿用 MetalFX 设置。选择线性、最近邻或使用 Core Graphics 兼容绘制时，停用超分辨率。</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>导出时重新读取原图层</string>
+			<key>Key</key>
+			<string>RendererFreshCapture</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>先合成原图再缩略</string>
+			<key>Key</key>
+			<string>RendererNativeThumbnails</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>缩小画面时的缩放</string>
+			<key>Key</key>
+			<string>RendererReducedFilter</string>
+			<key>DefaultValue</key>
+			<string>auto</string>
+			<key>Titles</key>
+			<array>
+				<string>自动</string>
+				<string>线性</string>
+				<string>最近邻</string>
+			</array>
+			<key>Values</key>
+			<array>
+				<string>auto</string>
+				<string>linear</string>
+				<string>nearest</string>
+			</array>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>全屏时的缩放</string>
+			<key>Key</key>
+			<string>RendererFullFilter</string>
+			<key>DefaultValue</key>
+			<string>auto</string>
+			<key>Titles</key>
+			<array>
+				<string>自动</string>
+				<string>线性</string>
+				<string>最近邻</string>
+			</array>
+			<key>Values</key>
+			<array>
+				<string>auto</string>
+				<string>linear</string>
+				<string>nearest</string>
+			</array>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>兼容绘制（停用 Metal）</string>
+			<key>Key</key>
+			<string>RendererSoftware</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>性能监测</string>
+			<key>FooterText</key>
+			<string>简易计数器按实际采样显示帧率、最大帧间隔、分辨率和内存。Metal 分配量可能与应用内存重叠。播放后显示语音缓存命中率，端侧合成成功后显示最近一次推理耗时。隐藏界面时一并隐藏，存图不含计数器。</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>Metal HUD</string>
+			<key>Key</key>
+			<string>MetalHUDForceEnabled</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>简易帧率计数器</string>
+			<key>Key</key>
+			<string>RendererFrameCounter</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSGroupSpecifier</string>
+			<key>Title</key>
+			<string>端侧语音</string>
+			<key>FooterText</key>
+			<string>需要 iOS 或 iPadOS 18 及以上。先将 Mandarin06.ffmodel 放入本应用的“文件”目录，在游戏内选中文配音。仅为经过核对的对白提前合成，优先播放已有中文。未就绪时播放日语原声。切回游戏生效。</string>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSToggleSwitchSpecifier</string>
+			<key>Title</key>
+			<string>本地中文试配</string>
+			<key>Key</key>
+			<string>SpeechLocalMandarin</string>
+			<key>DefaultValue</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Type</key>
+			<string>PSMultiValueSpecifier</string>
+			<key>Title</key>
+			<string>语音预生成</string>
+			<key>Key</key>
+			<string>SpeechPreloadDepth</string>
+			<key>Values</key>
+			<array>
+				<string>1</string>
+				<string>2</string>
+				<string>3</string>
+			</array>
+			<key>Titles</key>
+			<array>
+				<string>提前 1 句</string>
+				<string>提前 2 句</string>
+				<string>提前 3 句</string>
+			</array>
+			<key>DefaultValue</key>
+			<string>2</string>
+		</dict>
+	</array>
+</dict>
+</plist>

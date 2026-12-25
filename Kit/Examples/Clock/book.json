@@ -1,0 +1,11 @@
+{
+  "id": "org.example.harbor",
+  "title": "潮汐钟",
+  "subtitle": "THE TIDE CLOCK",
+  "start": "pier",
+  "chapters": [
+    "Chapters/pier.json",
+    "Chapters/tower.json",
+    "Chapters/boat.json"
+  ]
+}
